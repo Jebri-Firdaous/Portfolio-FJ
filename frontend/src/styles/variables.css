@@ -1,0 +1,60 @@
+:root {
+  /* Charte Dellaora — version sombre */
+  --brand: #650915;
+  --brand-2: #893e44;
+  --deep: #4b0209;
+  --accent: #dc9488;
+  --sec: #b88180;
+  --bg: #17040a;
+  --surface: #230a10;
+  --surface-2: #2e1017;
+  --line: #4a2128;
+  --txt: #f4d9cf;
+  --soft: #c9a39e;
+  --label: #9a7478;
+  --white: #fff;
+  --head: #fff;
+  --hdr: rgba(23, 4, 10, .82);
+  --glow: rgba(137, 62, 68, .45);
+  --ph-txt: #f4d9cf;
+  --tag-acc: var(--accent);
+  color-scheme: dark;
+  --grad: linear-gradient(90deg, var(--brand), var(--brand-2));
+  --f-d: 'Cormorant Garamond', Georgia, serif;
+  --f-b: 'Josefin Sans', 'Segoe UI', system-ui, sans-serif;
+  --script: 'Allura', cursive;
+  --r-s: 10px;
+  --r-m: 14px;
+  --r-l: 22px;
+  --r-p: 999px;
+  --sh: 0 26px 54px rgba(0, 0, 0, .45);
+}
+
+/* Mode clair : couleurs d'origine de la charte Dellaora */
+:root[data-theme="light"] {
+  --bg: #faece1;
+  --surface: #ffffff;
+  --surface-2: #f4d9cf;
+  --line: #efd8cd;
+  --txt: #3a1a1d;
+  --soft: #7a5256;
+  --label: #9a7478;
+  --head: #4b0209;
+  --accent: #650915;
+  --sec: #893e44;
+  --hdr: rgba(250, 236, 225, .85);
+  --glow: rgba(220, 148, 136, .45);
+  --sh: 0 26px 54px rgba(101, 9, 21, .14);
+  color-scheme: light;
+}
+
+/* Overrides mode clair */
+:root[data-theme="light"] .skills { background: #f4d9cf; }
+:root[data-theme="light"] .sk { background: #fff; }
+:root[data-theme="light"] .script { color: var(--brand-2); }
+:root[data-theme="light"] .pc .ph span { color: #fff; }
+:root[data-theme="light"] .arch>div { background: linear-gradient(170deg, #f4d9cf, #faece1 70%); }
+:root[data-theme="light"] .arch b { color: var(--brand); }
+:root[data-theme="light"] .tl article::before { background: var(--bg); }
+:root[data-theme="light"] .tl article:first-child::before { background: var(--accent); }
+:root[data-theme="light"] footer .script, :root[data-theme="light"] footer .fg a:hover { color: #dc9488; }

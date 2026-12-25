@@ -1,0 +1,25 @@
+/* curseur lumineux + ruban de soie : sur tout le site */
+:root { --cur: #dc9488; }
+:root[data-theme="light"] { --cur: #650915; }
+.fluid { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 9997; pointer-events: none; }
+.fcr, .fcd { position: fixed; left: 0; top: 0; width: 0; height: 0; z-index: 9999; pointer-events: none; opacity: 0; transition: opacity .2s; will-change: transform; }
+:root.fc-on .fcr, :root.fc-on .fcd { opacity: 1; }
+:root.fc-on .fcr.out, :root.fc-on .fcd.out { opacity: 0; }
+.fcr i { position: absolute; left: -12px; top: -12px; width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--cur); box-shadow: 0 0 14px rgba(220, 148, 136, .55), inset 0 0 10px rgba(220, 148, 136, .25); transition: transform .25s cubic-bezier(.2, .8, .3, 1), background .2s, border-color .2s; }
+.fcr.hot i { transform: scale(1.7); background: rgba(220, 148, 136, .1); border-color: #f4d9cf; }
+.fcr.down i { transform: scale(.7); }
+.fcd::before { content: ""; position: absolute; left: -3.5px; top: -3.5px; width: 7px; height: 7px; border-radius: 50%; background: linear-gradient(135deg, #f4d9cf, #dc9488 55%, #893e44); box-shadow: 0 0 10px rgba(220, 148, 136, .8); }
+.fp { position: fixed; width: 0; height: 0; z-index: 9998; pointer-events: none; }
+.fp i { position: absolute; left: -20px; top: -20px; width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid var(--cur); box-shadow: 0 0 16px rgba(220, 148, 136, .6); }
+@media (hover: none), (pointer: coarse) { .fcr, .fcd { display: none; } }
+:root[data-theme="light"] .fluid { mix-blend-mode: normal; }
+:root[data-theme="light"] .fcr i { border-color: #650915; box-shadow: 0 0 12px rgba(101, 9, 21, .3), inset 0 0 8px rgba(101, 9, 21, .12); }
+:root[data-theme="light"] .fcr.hot i { background: rgba(101, 9, 21, .08); border-color: #893e44; }
+:root[data-theme="light"] .fcd::before { background: linear-gradient(135deg, #893e44, #650915 60%, #4b0209); box-shadow: 0 0 8px rgba(101, 9, 21, .5); }
+:root[data-theme="light"] .fp i { border-color: #650915; box-shadow: 0 0 12px rgba(101, 9, 21, .35); }
+@media (hover: hover) and (pointer: fine) { :root.fc-cursor, :root.fc-cursor * { cursor: none !important; } }
+
+/* pas de barre de saisie clignotante hors des champs de texte */
+body { caret-color: transparent; }
+input, textarea, [contenteditable="true"] { caret-color: auto; }
+header button, header a { user-select: none; }
